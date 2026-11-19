@@ -15,8 +15,8 @@ If you were going to create a program for this process, what things would the pr
 
 | No. | Object | Description |
 |:---:|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | School Clearance | Contains a list of school personnel, where they sign each indiviudal section of it|
+| 2 | Missing homework | Represents tasks that haven't been done, thus won't allow signing. |
 | 3 | | |
 | 4 | | |
 | 5 | | |
@@ -67,8 +67,8 @@ Not every object needs to become a class. Choose only the objects that are impor
 
 | No. | Class | What does it represent? |
 |:---:|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | student | represents the student(s) |
+| 2 | personnel | represents school personnel that should have a signature of|
 | 3 | | |
 | 4 | | |
 | 5 | | |
