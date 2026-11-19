@@ -15,10 +15,10 @@ If you were going to create a program for this process, what things would the pr
 
 | No. | Object | Description |
 |:---:|---|---|
-| 1 | School Clearance | Contains a list of school personnel, where they sign each indiviudal section of it|
-| 2 | Missing homework | Represents tasks that haven't been done, thus won't allow signing. |
-| 3 | | |
-| 4 | | |
+| 1 | Student |  |
+| 2 | School Personnel | |
+| 3 | School Clearance | Contains a list of school personnel, where they sign each indiviudal section of it|
+| 4 | Missing assignments | A list of missing or incomplete assignments. |
 | 5 | | |
 | 6 | | |
 | 7 | | |
@@ -48,14 +48,12 @@ Determine how your identified objects interact with one another.
 
 | No. | Object 1 | Interacts | Object 2 |
 |:---:|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
+| 1 | School Personnel | signs | Clearance |
+| 2 | School Personnel | views | Missing assignments|
+| 3 | Student | has | Clearance |
+| 4 | Student | views | Clearance |
+| 5 | Student | views | Missing assigments |
+| 6 | Clearance | records | School Personnel’s Signature |
 
 ---
 
@@ -67,11 +65,8 @@ Not every object needs to become a class. Choose only the objects that are impor
 
 | No. | Class | What does it represent? |
 |:---:|---|---|
-| 1 | student | represents the student(s) |
-| 2 | personnel | represents school personnel that should have a signature of|
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | Student | Represents the student(s) |
+| 2 | Personnel | Represents school personnel that should have a signature of|
 
 ---
 
@@ -81,19 +76,20 @@ Analyze the attributes and methods of each identified class.
 
 ### Class No. 1
 
-**Class Name:** __________________________________
+**Class Name:** Student
 
 **Purpose:**  
-__________________________________________________
+Keeps track of and owns the Student's own clearance
 
 #### Attributes
 
 | Attribute | Description |
 |---|---|
-| | |
-| | |
-| | |
-| | |
+| Name | The student's name|
+| Student_ID | The student’s identification number. |
+| Status| |
+| Missing Assignments | |
+| Clearance | A list containing the signatures of school personnel from subjects or departments without missing assignments|
 
 #### Methods
 
