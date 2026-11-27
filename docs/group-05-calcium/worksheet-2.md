@@ -16,9 +16,9 @@ If you were going to create a program for this process, what things would the pr
 | No. | Object | Description |
 |:---:|---|---|
 | 1 | Student | A learner who needs to complete the school clearance. |
-| 2 | School Personnel | |
-| 3 | School Clearance | Contains a list of school personnel, where they sign each indiviudal section of it|
-| 4 | Missing assignments | A list of missing or incomplete assignments. |
+| 2 | School Personnel | Authorized school personnel responsible for checking requirements and signing clearances. |
+| 3 | School Clearance | Contains a list of school personnel, where they sign each individual section of it. |
+| 4 | Missing Assignments | A list of missing or incomplete assignments. |
 | 5 | Signature | Represents the approval given by authorized school personnel. |
 | 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
 | 7 | Subject | Represents the subject associated with a missing assignment or requirement. |
@@ -49,11 +49,15 @@ Determine how your identified objects interact with one another.
 | No. | Object 1 | Interacts | Object 2 |
 |:---:|---|---|---|
 | 1 | School Personnel | signs | Clearance |
-| 2 | School Personnel | views | Missing assignments|
+| 2 | School Personnel | views | Missing Assignments |
 | 3 | Student | has | Clearance |
 | 4 | Student | views | Clearance |
-| 5 | Student | views | Missing assigments |
-| 6 | Clearance | records | School Personnel’s Signature |
+| 5 | Student | views | Missing Assignments |
+| 6 | Clearance | records | School Personnel's Signature |
+| 7 | School Personnel | updates | Missing Assignments |
+| 8 | Student | checks | Clearance Status |
+| 9 | Missing Assignment | belongs to | Subject |
+| 10 | School Personnel | belongs to | Department |
 
 ---
 
@@ -65,8 +69,11 @@ Not every object needs to become a class. Choose only the objects that are impor
 
 | No. | Class | What does it represent? |
 |:---:|---|---|
-| 1 | Student | Represents the student(s) |
-| 2 | Personnel | Represents school personnel that should have a signature of|
+| 1 | Student | Represents the student(s). |
+| 2 | Personnel | Represents school personnel whose signatures are required for clearance. |
+| 3 | Clearance | Represents the student's school clearance. |
+| 4 | Missing Assignment | Represents the student's missing or incomplete assignments. |
+| 5 | Signature | Represents the approval given by school personnel. |
 
 ---
 
@@ -79,53 +86,134 @@ Analyze the attributes and methods of each identified class.
 **Class Name:** Student
 
 **Purpose:**  
-Keeps track of and owns the Student's own clearance
+Keeps track of and owns the student's own clearance.
 
 #### Attributes
 
 | Attribute | Description |
 |---|---|
-| Name | The student's name|
-| Student_ID | The student’s identification number. |
-| Status| |
-| Missing Assignments | |
-| Clearance | A list containing the signatures of school personnel from subjects or departments without missing assignments|
+| Name | The student's name. |
+| Student_ID | The student's identification number. |
+| Status | Indicates whether the student is cleared or not cleared. |
+| Missing Assignments | A list of the student's missing or incomplete assignments. |
+| Clearance | Contains the required personnel signatures and unsigned clearance sections. |
 
 #### Methods
 
 | Method Name | What does it do? |
 |---|---|
-| | |
-| | |
-| | |
-| | |
+| viewClearance() | Displays the student's clearance. |
+| viewMissingAssignments() | Displays the student's missing assignments. |
+| checkStatus() | Checks the student's clearance status. |
+| viewPendingSignatures() | Displays the remaining signatures needed. |
 
 ---
 
 ### Class No. 2
 
-**Class Name:** __________________________________
+**Class Name:** Personnel
 
 **Purpose:**  
-__________________________________________________
+Checks the student's missing assignments and signs their clearance.
 
 #### Attributes
 
 | Attribute | Description |
 |---|---|
-| | |
-| | |
-| | |
-| | |
+| Name | The school personnel's name. |
+| Personnel_ID | The school personnel's identification number. |
+| Subject | The subject handled by the school personnel, if applicable. |
+| Department | The department to which the school personnel belongs. |
 
 #### Methods
 
 | Method Name | What does it do? |
 |---|---|
-| | |
-| | |
-| | |
-| | |
+| viewMissingAssignments() | Views the student's missing assignments. |
+| addMissingAssignment() | Adds a missing assignment to the student's record. |
+| updateAssignmentStatus() | Marks an assignment as missing or completed. |
+| signClearance() | Signs the student's clearance once the applicable requirements are completed. |
+
+---
+
+### Class No. 3
+
+**Class Name:** Clearance
+
+**Purpose:**  
+Keeps track of the required signatures and clearance status.
+
+#### Attributes
+
+| Attribute | Description |
+|---|---|
+| Clearance_ID | The clearance's identification number. |
+| Student_ID | The identification number of the student who owns the clearance. |
+| Signatures | A list of signed and unsigned clearance sections. |
+| Status | Indicates whether the clearance is pending or completed. |
+
+#### Methods
+
+| Method Name | What does it do? |
+|---|---|
+| recordSignature() | Records the school personnel's signature. |
+| viewSignatures() | Displays the required signatures. |
+| checkCompletion() | Checks whether all required signatures are present. |
+| updateStatus() | Updates the clearance status. |
+
+---
+
+### Class No. 4
+
+**Class Name:** Missing Assignment
+
+**Purpose:**  
+Keeps track of the student's missing or incomplete assignments.
+
+#### Attributes
+
+| Attribute | Description |
+|---|---|
+| Assignment_ID | The assignment record's identification number. |
+| Student_ID | The identification number of the student with the missing assignment. |
+| Assignment_Name | The name of the missing assignment. |
+| Subject | The subject to which the assignment belongs. |
+| Status | Indicates whether the assignment is missing or completed. |
+
+#### Methods
+
+| Method Name | What does it do? |
+|---|---|
+| viewAssignment() | Displays the assignment's information. |
+| updateStatus() | Updates the assignment's status. |
+| checkStatus() | Checks whether the assignment is missing or completed. |
+
+---
+
+### Class No. 5
+
+**Class Name:** Signature
+
+**Purpose:**  
+Records the school personnel's approval of a clearance section.
+
+#### Attributes
+
+| Attribute | Description |
+|---|---|
+| Signature_ID | The signature record's identification number. |
+| Personnel_ID | The identification number of the school personnel responsible for signing. |
+| Clearance_ID | The identification number of the associated clearance. |
+| Date_Signed | The date when the clearance section was signed. |
+| Status | Indicates whether the section is signed or unsigned. |
+
+#### Methods
+
+| Method Name | What does it do? |
+|---|---|
+| recordSignature() | Records the school personnel's signature. |
+| viewSignature() | Displays the signature's information. |
+| checkStatus() | Checks whether the section is signed or unsigned. |
 
 ---
 
@@ -141,12 +229,12 @@ Determine how your identified classes are related to one another.
 
 | No. | Class 1 | Relationship | Class 2 | Why are they related? |
 |:---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
+| 1 | Student | Composition | Clearance | The clearance belongs to a specific student. |
+| 2 | Student | Association | Missing Assignment | The student has missing assignments to complete. |
+| 3 | Personnel | Association | Missing Assignment | School personnel checks and updates missing assignments. |
+| 4 | Personnel | Association | Clearance | School personnel reviews and signs the student's clearance. |
+| 5 | Clearance | Composition | Signature | Signature records are part of a specific clearance. |
+| 6 | Personnel | Association | Signature | School personnel provides the required signature. |
 
 ### Relationship Types
 
