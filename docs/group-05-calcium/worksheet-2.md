@@ -15,14 +15,14 @@ If you were going to create a program for this process, what things would the pr
 
 | No. | Object | Description |
 |:---:|---|---|
-| 1 | Student |  |
+| 1 | Student | A learner who needs to complete the school clearance. |
 | 2 | School Personnel | |
 | 3 | School Clearance | Contains a list of school personnel, where they sign each indiviudal section of it|
 | 4 | Missing assignments | A list of missing or incomplete assignments. |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
+| 5 | Signature | Represents the approval given by authorized school personnel. |
+| 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
+| 7 | Subject | Represents the subject associated with a missing assignment or requirement. |
+| 8 | Department | Represents the school department responsible for certain clearance requirements. |
 | 9 | | |
 | 10 | | |
 
