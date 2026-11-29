@@ -23,8 +23,6 @@ If you were going to create a program for this process, what things would the pr
 | 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
 | 7 | Subject | Represents the subject associated with a missing assignment or requirement. |
 | 8 | Department | Represents the school department responsible for certain clearance requirements. |
-| 9 | | |
-| 10 | | |
 
 ### Object Evaluation
 
