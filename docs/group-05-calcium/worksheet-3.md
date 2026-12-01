@@ -23,17 +23,19 @@ Your diagram should include:
 
 | Class | What does it represent? | Why is it needed? |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Student | Represents the specified student | Each student has their own clearance, and thus their own signatures they have to get. |
+| Staff | Represents the specified staff, not just a teacher |  |
+| Clearance | Represents the clearance each student has. | Contains all the signatures and/or missing assignments |
+| MissAssignment | Shortened from "Missing assignment".  Represents unfinished assessments and/or homework | Signature not signed unless completed |
+| Signature | Represents the signature of the staff, signifying that you are done for that category of the clearance. | Once added, the specified section of the clearance will be completed |
 
 #### B. Explain Your Relationships
 
 | Relationship | Explanation |
 |---|---|
-|  |  |
-|  |  |
-|  |  |
+| Student and Clearance | Each student has their own clearance. |
+| Clearance, MissAssignment, Signature | Clearance holds missing assignments and signatures |
+| Staff, Clearance | It is up to the staff to inform what stuff they have missed. |
 
 #### C. Overall Design Explanation
 
