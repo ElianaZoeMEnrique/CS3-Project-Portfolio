@@ -18,8 +18,9 @@ If you were going to create a program for this process, what things would the pr
 | 1 | Student | A learner who needs to complete the school clearance. |
 | 2 | Personnel | Authorized school personnel responsible for checking requirements and signing clearances. |
 | 3 | Clearance | Contains a list of school personnel, where they sign each individual section of it. |
-| 4 | Missing Assignments | A list of missing or incomplete assignments. |
+| 4 | Missing Assignment | A student's missing or incomplete assignment of a subject that must be completed in order for the personnel in charge of that subject to sign the student's clearance. |
 | 5 | Signature | Represents the approval given by authorized school personnel. |
+| 4 | Missing assignments | A list of missing or incomplete assignments. |
 | 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
 | 7 | Subject | Represents the subject associated with a missing assignment or requirement. |
 | 8 | Department | Represents the school department responsible for certain clearance requirements. |
@@ -93,17 +94,17 @@ Keeps track of and owns the student's own clearance.
 | Name | The student's name. |
 | Student_ID | The student's identification number. |
 | Status | Indicates whether the student is cleared or not cleared. |
-| Missing Assignments | A list of the student's missing or incomplete assignments. |
+| Missing_assignments | A list of the student's missing or incomplete assignments. |
 | Clearance | Contains the required personnel signatures and unsigned clearance sections. |
 
 #### Methods
 
 | Method Name | What does it do? |
 |---|---|
-| viewClearance() | Displays the student's clearance. |
-| viewMissingAssignments() | Displays the student's missing assignments. |
-| checkStatus() | Checks the student's clearance status. |
-| viewPendingSignatures() | Displays the remaining signatures needed. |
+| view_clearance() | Displays the student's clearance. |
+| view_missingassignments() | Displays the student's missing assignments. |
+| check_clearancestatus() | Checks the student's clearance status. |
+| view_pendingsignatures() | Displays the remaining signatures needed. |
 
 ---
 
@@ -127,10 +128,10 @@ Checks the student's missing assignments and signs their clearance.
 
 | Method Name | What does it do? |
 |---|---|
-| viewMissingAssignments() | Views the student's missing assignments. |
-| addMissingAssignment() | Adds a missing assignment to the student's record. |
-| updateAssignmentStatus() | Marks an assignment as missing or completed. |
-| signClearance() | Signs the student's clearance once the applicable requirements are completed. |
+| view_missingassignments() | Views the student's missing assignments. |
+| add_missingassignment() | Adds a missing assignment to the student's record. |
+| update_assignmentstatus() | Marks an assignment as missing or completed. |
+| sign_clearance() | Signs the student's clearance once the applicable requirements are completed. |
 
 ---
 
@@ -154,10 +155,10 @@ Keeps track of the required signatures and clearance status.
 
 | Method Name | What does it do? |
 |---|---|
-| recordSignature() | Records the school personnel's signature. |
-| viewSignatures() | Displays the required signatures. |
-| checkCompletion() | Checks whether all required signatures are present. |
-| updateStatus() | Updates the clearance status. |
+| record_signature() | Records the school personnel's signature. |
+| view_signatures() | Displays the required signatures. |
+| check_completion() | Checks whether all required signatures are present. |
+| update_status() | Updates the clearance status. |
 
 ---
 
@@ -182,9 +183,9 @@ Keeps track of the student's missing or incomplete assignments.
 
 | Method Name | What does it do? |
 |---|---|
-| viewAssignment() | Displays the assignment's information. |
-| updateStatus() | Updates the assignment's status. |
-| checkStatus() | Checks whether the assignment is missing or completed. |
+| view_assignmentinfo() | Displays the assignment's information. |
+| updatestatus() | Updates the assignment's status. |
+| checkstatus() | Checks whether the assignment is missing or completed. |
 
 ---
 
@@ -209,9 +210,9 @@ Records the school personnel's approval of a clearance section.
 
 | Method Name | What does it do? |
 |---|---|
-| recordSignature() | Records the school personnel's signature. |
-| viewSignature() | Displays the signature's information. |
-| checkStatus() | Checks whether the section is signed or unsigned. |
+| record_signature() | Records the school personnel's signature. |
+| view_signature() | Displays the signature's information. |
+| check_status() | Checks whether the section is signed or unsigned. |
 
 ---
 
