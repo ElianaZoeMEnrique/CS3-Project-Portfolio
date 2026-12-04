@@ -26,7 +26,7 @@ Your diagram should include:
 | Student | Represents the specified student. | Each student has their own clearance, and thus their own signatures they have to get and missing assignments they have to complete. |
 | Personnel | Represents the specified school personnel, not just a teacher. | School personnel are responsible for checking the student's missing assignments and other applicable requirements before signing their clearance. |
 | Clearance | Represents the clearance each student has. | Contains all the required signatures and keeps track of missing assignments and the student's clearance status. |
-| MissingAssignment | Represents unfinished assessments and/or homework. | Its associated personnel will not sign the clearance until the required assignments are completed. |
+| ClearanceRequirement | Represents the specific requirements that a student must fulfill before their clearance can be approved. | It allows the system to track the requirements assigned to a student and whether each one has been completed. |
 | Signature | Represents the signature of the staff, signifying that the student is done with that section of the clearance. | Once added, the specified section of the clearance will be marked as completed. |
 
 #### B. Explain Your Relationships
@@ -34,17 +34,17 @@ Your diagram should include:
 | Relationship | Explanation |
 |---|---|
 | Student and Clearance (Composition) | Each student has their own clearance, which belongs specifically to them. |
-| Student and MissingAssignment (Association) | A student may have missing assignments that need to be completed. |
-| Personnel and MissingAssignment (Association) | School personnel inform students about their missing assignments and update their status once completed. |
+| Student and ClearanceRequirement (Association) | A student must fulfill the requirements assigned to their clearance. |
+| Personnel and ClearanceRequirement (Association) | School personnel check the student's requirements and update their status once completed. |
 | Personnel and Clearance (Association) | School personnel check the student's requirements and sign their respective sections of the clearance. |
 | Clearance and Signature (Composition) | The clearance contains the required signature records, which are part of a specific clearance. |
 | Personnel and Signature (Association) | Each signature is associated with the school personnel responsible for signing the corresponding clearance section. |
-| Clearance and MissingAssignment (Aggregation) | The clearance keeps track of the student's missing assignments, which can exist independently as assignment records. |
+| Clearance and ClearanceRequirement (Aggregation) | The clearance keeps track of the student's requirements, which can exist independently as records. |
 
 #### C. Overall Design Explanation
 
 Explain briefly how your classes work together in your proposed system.
 
-In the proposed system, each student has their own clearance, where they can view their missing assignments, required signatures, and clearance status. School personnel can add and update missing assignments so that students are informed of the requirements they still need to complete.
+In the proposed system, each student has their own digital clearance, where they can view the pending requirements, required signatures, and overall clearance status. School personnel can add and update clearance requirements so that students are informed of what they still need to complete.
 
-Once the student has completed the necessary requirements, the personnel in charge can sign their respective section of the clearance. The signature is then recorded in the student's clearance. Once all required signatures have been obtained, the clearance status will be marked as completed. This allows both students and school personnel to easily keep track of the clearance process.
+Once the student has fulfilled the necessary requirements, the personnel in charge can digitally approve their respective sections of the clearance. Each approval is recorded in the student's clearance. Once all required signatures have been obtained, the clearance status will be marked as completed. This allows both students and school personnel to easily monitor the clearance process.
