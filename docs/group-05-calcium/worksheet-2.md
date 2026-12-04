@@ -16,8 +16,8 @@ If you were going to create a program for this process, what things would the pr
 | No. | Object | Description |
 |:---:|---|---|
 | 1 | Student | A learner who needs to complete the school clearance. |
-| 2 | School Personnel | Authorized school personnel responsible for checking requirements and signing clearances. |
-| 3 | School Clearance | Contains a list of school personnel, where they sign each individual section of it. |
+| 2 | Personnel | Authorized school personnel responsible for checking requirements and signing clearances. |
+| 3 | Clearance | Contains a list of school personnel, where they sign each individual section of it. |
 | 4 | Missing Assignments | A list of missing or incomplete assignments. |
 | 5 | Signature | Represents the approval given by authorized school personnel. |
 | 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
@@ -46,16 +46,16 @@ Determine how your identified objects interact with one another.
 
 | No. | Object 1 | Interacts | Object 2 |
 |:---:|---|---|---|
-| 1 | School Personnel | signs | Clearance |
-| 2 | School Personnel | views | Missing Assignments |
+| 1 | Personnel | signs | Clearance |
+| 2 | Personnel | views | Missing Assignments |
 | 3 | Student | has | Clearance |
 | 4 | Student | views | Clearance |
 | 5 | Student | views | Missing Assignments |
 | 6 | Clearance | records | School Personnel's Signature |
-| 7 | School Personnel | updates | Missing Assignments |
+| 7 | Personnel | updates | Missing Assignments |
 | 8 | Student | checks | Clearance Status |
 | 9 | Missing Assignment | belongs to | Subject |
-| 10 | School Personnel | belongs to | Department |
+| 10 | Personnel | belongs to | Department |
 
 ---
 
