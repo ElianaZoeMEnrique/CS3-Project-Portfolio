@@ -94,7 +94,7 @@ Owns and keeps track of the student's clearance.
 |---|---|
 | Name | The student's name. |
 | Student_ID | The student's identification number. |
-| Status | Indicates whether the student is cleared or not cleared, based on the clearance status. |
+| Status | Indicates whether the student's clearance is pending or completed. |
 | Pending_requirements | A list of the specific clearance requirements that the student must fulfill. |
 | Clearance | Contains the required personnel signatures and unsigned clearance sections. |
 
@@ -160,7 +160,7 @@ Keeps track of the required signatures, pending clearance requirements, and over
 | record_signature() | Records the school personnel's signature. |
 | view_signatures() | Displays the required signatures. |
 | view_requirements() | Displays the student's pending clearance requirements. |
-| check_completion() | Checks whether all required signatures are present. |
+| check_completion() | Checks whether all clearance requirements have been completed and all required signatures have been obtained. |
 | update_status() | Updates the clearance status. |
 
 ---
