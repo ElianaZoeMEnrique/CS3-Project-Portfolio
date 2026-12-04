@@ -72,7 +72,7 @@ Not every object needs to become a class. Choose only the objects that are impor
 | 1 | Student | Represents the student(s). |
 | 2 | Personnel | Represents school personnel whose signatures are required for clearance. |
 | 3 | Clearance | Represents the student's school clearance. |
-| 4 | ClearanceRequirement | 	Represents a school office responsible for checking and approving specific clearance requirements. |
+| 4 | ClearanceRequirement | 	Represents the specific requirements that a student must fulfill before their clearance can be approved by the corresponding school personnel. |
 | 5 | Signature | Represents the approval given by school personnel. |
 
 ---
@@ -95,7 +95,7 @@ Owns and keeps track of the student's clearance.
 | Name | The student's name. |
 | Student_ID | The student's identification number. |
 | Status | Indicates whether the student is cleared or not cleared, based on the clearance status. |
-| Clearance_requirement | Represents and keeps track of the specific requirements that a student must fulfill before the corresponding school personnel can approve their clearance. |
+| Pending_requirements | A list of the specific clearance requirements that the student must fulfill. |
 | Clearance | Contains the required personnel signatures and unsigned clearance sections. |
 
 #### Methods
@@ -114,7 +114,7 @@ Owns and keeps track of the student's clearance.
 **Class Name:** Personnel
 
 **Purpose:**  
-Checks the student's missing assignments and other applicable requirements and signs their clearance.
+Checks the student's pending clearance requirements and other applicable conditions before providing digital approval.
 
 #### Attributes
 
@@ -141,7 +141,7 @@ Checks the student's missing assignments and other applicable requirements and s
 **Class Name:** Clearance
 
 **Purpose:**  
-Keeps track of the required signatures, missing assignments, and clearance status.
+Keeps track of the required signatures, pending clearance requirements, and overall clearance status.
 
 #### Attributes
 
@@ -150,7 +150,7 @@ Keeps track of the required signatures, missing assignments, and clearance statu
 | Clearance_ID | The clearance's identification number. |
 | Student_ID | The identification number of the student who owns the clearance. |
 | Signatures | A list of signed and unsigned clearance sections. |
-| Clearance_requirement | Represents and keeps track of the specific requirements that a student must fulfill before the corresponding school personnel can approve their clearance. |
+| Pending_requirements | A list of the student's pending or incomplete clearance requirements. |
 | Status | Indicates whether the clearance is pending or completed. |
 
 #### Methods
@@ -159,7 +159,7 @@ Keeps track of the required signatures, missing assignments, and clearance statu
 |---|---|
 | record_signature() | Records the school personnel's signature. |
 | view_signatures() | Displays the required signatures. |
-| view_requirements() | Displays the student's missing assignments. |
+| view_requirements() | Displays the student's pending clearance requirements. |
 | check_completion() | Checks whether all required signatures are present. |
 | update_status() | Updates the clearance status. |
 
@@ -167,10 +167,10 @@ Keeps track of the required signatures, missing assignments, and clearance statu
 
 ### Class No. 4
 
-**Class Name:** MissingAssignment
+**Class Name:** ClearanceRequirement
 
 **Purpose:**  
-Keeps track of the student's missing or incomplete assignments.
+Represents and keeps track of the specific requirements that a student must fulfill before the corresponding school personnel can approve their clearance.
 
 #### Attributes
 
@@ -180,8 +180,8 @@ Keeps track of the student's missing or incomplete assignments.
 | Student_ID | The identification number of the student who needs to fulfill the requirement. |
 | Personnel_ID | The identification number of the personnel responsible for checking the requirement. |
 | Requirement_Name | The name or description of the specific clearance requirement. |
-| Subject | 	The subject associated with the requirement, if applicable. |
-| Status | 	Indicates whether the clearance requirement is pending or completed. |
+| Subject | The subject associated with the requirement, if applicable. |
+| Status | Indicates whether the clearance requirement is pending or completed. |
 
 #### Methods
 
@@ -209,6 +209,7 @@ Records the digital approval given by school personnel for a specific section of
 | Clearance_ID | The identification number of the associated clearance. |
 | Date_Signed | The date when the clearance section was signed, if already signed. |
 | Status | Indicates whether the section is signed or unsigned. |
+| Section_Name | Identifies the specific clearance section approved by the personnel member. |
 
 #### Methods
 
@@ -238,7 +239,7 @@ Determine how your identified classes are related to one another.
 | 4 | Personnel | Association | Clearance | School personnel review and sign the student's clearance. |
 | 5 | Clearance | Composition | Signature | Signature records are part of a specific clearance. |
 | 6 | Personnel | Association | Signature | School personnel provide the required signatures. |
-| 7 | Clearance | Aggregation | ClearanceRequirement | The clearance keeps track of requirements, which can exist independently as assignment records. |
+| 7 | Clearance | Aggregation | ClearanceRequirement | The clearance keeps track of the student's requirements, which can exist independently as records. |
 
 ### Relationship Types
 
