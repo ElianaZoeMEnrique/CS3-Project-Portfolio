@@ -17,11 +17,11 @@ If you were going to create a program for this process, what things would the pr
 |:---:|---|---|
 | 1 | Student | A learner who needs to complete the school clearance. |
 | 2 | Personnel | Authorized school personnel responsible for checking requirements and signing clearances. |
-| 3 | Clearance | Contains the required personnel signatures and keeps track of the student's missing assignments and overall clearance status. |
+| 3 | Clearance | Contains the required personnel signatures and keeps track of the student's pending clearance requirements and overall clearance status. |
 | 4 | Clearance Requirement | A requirement that a student must fulfill before the personnel responsible can approve their clearance. |
 | 5 | Signature | Records the approval given by authorized school personnel for a specific section of the student's clearance. |
 | 6 | Clearance Status | Indicates whether the student's clearance is pending or completed. |
-| 7 | Subject | Represents the subject associated with a missing assignment or requirement. |
+| 7 | Subject | Represents the subject associated with a clearance requirement, if applicable. |
 | 8 | Department | Represents the school department responsible for certain clearance requirements. |
 
 ### Object Evaluation
@@ -176,20 +176,20 @@ Keeps track of the student's missing or incomplete assignments.
 
 | Attribute | Description |
 |---|---|
-| Assignment_ID | The assignment record's identification number. |
-| Student_ID | The identification number of the student with the missing assignment. |
-| Personnel_ID | The identification number of the personnel responsible for the missing assignment. |
+| Requirement_ID | The unique identification number of the clearance requirement. |
+| Student_ID | The identification number of the student who needs to fulfill the requirement. |
+| Personnel_ID | The identification number of the personnel responsible for checking the requirement. |
 | Requirement_Name | The name or description of the specific clearance requirement. |
-| Subject | The subject to which the assignment belongs. |
-| Status | Indicates whether the assignment is missing or completed. |
+| Subject | 	The subject associated with the requirement, if applicable. |
+| Status | 	Indicates whether the clearance requirement is pending or completed. |
 
 #### Methods
 
 | Method Name | What does it do? |
 |---|---|
-| view_assignmentinfo() | Displays the details of the clearance requirement. |
+| view_requirementinfo() | Displays the details of the clearance requirement. |
 | update_status() |	Updates the completion status of the clearance requirement. |
-| check_status() | Checks whether the clearance requirement is missing or completed. |
+| check_status() | Checks whether the clearance requirement is pending or completed. |
 
 ---
 
