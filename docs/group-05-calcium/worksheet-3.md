@@ -23,8 +23,8 @@ Your diagram should include:
 
 | Class | What does it represent? | Why is it needed? |
 |---|---|---|
-| Student | Each student has their own digital clearance, where they can monitor their pending requirements, required signatures, and overall clearance status. |
-| Personnel | School personnel are responsible for checking the student's pending clearance requirements and other applicable conditions before approving their clearance. |
+| Student | Represents the specified student. | Each student has their own digital clearance, where they can monitor their pending requirements, required signatures, and overall clearance status. |
+| Personnel | Represents the specified school personnel, not just a teacher. | School personnel are responsible for checking the student's pending clearance requirements and other applicable conditions before approving their clearance. |
 | Clearance | Represents the clearance each student has. | Contains all the required signatures and keeps track of the student's pending clearance requirements and overall clearance status. |
 | ClearanceRequirement | Represents the specific requirements that a student must fulfill before their clearance can be approved. | It allows the system to track the requirements assigned to a student and whether each one has been completed. |
 | Signature | Represents the digital approval given by school personnel for a specific section of the student's clearance. | It records which personnel member approved a specific clearance section and indicates whether that section has been completed. |
