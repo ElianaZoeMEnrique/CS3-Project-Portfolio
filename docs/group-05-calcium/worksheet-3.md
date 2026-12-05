@@ -48,4 +48,5 @@ Explain briefly how your classes work together in your proposed system.
 In the proposed system, each student has their own digital clearance, where they can view the pending requirements, required signatures, and overall clearance status. School personnel can add and update clearance requirements so that students are informed of what they still need to complete.
 
 Once the student has fulfilled the necessary requirements, the personnel in charge can digitally approve their respective sections of the clearance. Each approval is recorded in the student's clearance. Once all required signatures have been obtained, the clearance status will be marked as completed. This allows both students and school personnel to easily monitor the clearance process.
-<img width="2586" height="1262" alt="IMG_9921" src="https://github.com/user-attachments/assets/085ee335-6510-4874-ad93-37e2b04ccd2f" />
+
+<img width="1376" height="768" alt="class_diagram" src="https://github.com/user-attachments/assets/39559af7-2f3a-4dee-b630-587a0ecc6085" />
